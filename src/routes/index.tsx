@@ -7,6 +7,7 @@ import { useDebounce } from '../hooks/useDebounce'
 
 import Header from '../components/Header'
 import FeaturedMovie from '../components/FeaturedMovie'
+import LoadingState from '../components/LoadingState'
 import MovieGrid from '../components/MovieGrid'
 import SearchBar from '../components/SearchBar'
 
@@ -28,7 +29,7 @@ function Home() {
   if (isLoading) {
     return (
       <main className="min-h-screen bg-zinc-950 p-6 text-white">
-        Carregando filmes...
+        <LoadingState message="Carregando filmes..." />
       </main>
     )
   }
@@ -41,10 +42,18 @@ function Home() {
     )
   }
 
+  if (!data) {
+    return (
+      <main className="min-h-screen bg-zinc-950 p-6 text-white">
+        <p role="status" className="pt-24 text-center">Nenhum filme disponível no momento.</p>
+      </main>
+    )
+  }
+
   const allMovies = data.pages.flatMap((page) => page.results)
 
   const featuredMovies = allMovies.slice(0, 4)
-  const otherMovies = allMovies.slice(1)
+  const otherMovies = allMovies.slice(featuredMovies.length)
 
   const filteredMovies = otherMovies.filter((movie) =>
     movie.title.toLowerCase().includes(debouncedSearch.toLowerCase())

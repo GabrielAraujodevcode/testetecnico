@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# Cineflix
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Este projeto é meu catálogo de filmes, desenvolvido como teste técnico de front-end. A ideia é poder explorar os filmes populares, procurar um título e abrir uma página com mais informações sobre cada filme.
+Usei como inspiração as cores e o design da Netflix.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Como executar
 
-## React Compiler
+Você vai precisar do Node.js 20.19+ (ou 22.12+) e de um token de leitura da API do [TMDb](https://www.themoviedb.org/settings/api).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Instale as dependências:
 
-## Expanding the Oxlint configuration
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+2. Copie `.env.example` para `.env.local` e coloque seu token no arquivo:
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+   ```env
+   VITE_TMDB_ACCESS_TOKEN=seu_token_de_leitura_do_tmdb
+   ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+   O `.env.local` está no `.gitignore`, então suas credenciais não serão enviadas ao repositório.
+
+3. Rode o projeto:
+
+   ```bash
+   npm run dev
+   ```
+
+Para gerar e visualizar a versão de produção, use `npm run build` e depois `npm run preview`.
+
+## O que você encontra por aqui
+
+- Uma página inicial com filmes populares, destaque e pôsteres com título, ano e avaliação.
+- Busca por título, filtrada no navegador com um pequeno debounce.
+- Página de detalhes com pôster, sinopse, lançamento, gêneros e duração.
+- Carregamento de mais filmes, estados de carregamento, erros e busca sem resultados.
+- Interface adaptada para celular e desktop.
+
+O projeto usa React, TypeScript, Vite, Tailwind CSS, TanStack Router e TanStack Query. As informações e imagens vêm da API do TMDb.
+
+## Uso de IA
+
+Usei ferramentas de IA como apoio durante o desenvolvimento para explorar soluções, esclarecer dúvidas e revisar partes da implementação. Tratei as respostas como sugestões e adaptei o que entrou no projeto aos requisitos do teste.
+
+## Uma observação sobre a chave da API
+
+Como o front-end roda no navegador, variáveis com prefixo `VITE_` ficam visíveis no código entregue ao cliente. O token do TMDb serve para este projeto de demonstração; não coloque aqui credenciais privadas de serviços de produção.

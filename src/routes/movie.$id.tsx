@@ -2,6 +2,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useMovieDetails } from '../hooks/useMovieDetails'
 import Header from '../components/Header'
+import LoadingState from '../components/LoadingState'
 
 function MovieDetails() {
   const { id } = Route.useParams()
@@ -12,7 +13,7 @@ function MovieDetails() {
     return (
       <main className="min-h-screen bg-zinc-950 p-8 text-white">
         <Header />
-        <p className="pt-24">Carregando detalhes do filme...</p>
+        <LoadingState message="Carregando detalhes do filme..." />
       </main>
     )
   }
@@ -26,6 +27,17 @@ function MovieDetails() {
           <Link to="/" className="mt-4 inline-block text-red-500">
             Voltar ao catálogo
           </Link>
+        </div>
+      </main>
+    )
+  }
+
+  if (!movie) {
+    return (
+      <main className="min-h-screen bg-zinc-950 p-8 text-white">
+        <Header />
+        <div role="status" className="pt-24 text-center">
+          Não foi possível encontrar este filme.
         </div>
       </main>
     )
