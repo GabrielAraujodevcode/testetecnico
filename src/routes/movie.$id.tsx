@@ -55,7 +55,7 @@ function MovieDetails() {
         <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/80 to-zinc-950/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
 
-        <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center gap-10 px-5 pb-16 pt-32 sm:px-8 md:flex-row md:items-end">
+        <div className="movie-details-enter relative z-10 mx-auto flex max-w-7xl flex-col items-center gap-10 px-5 pb-32 pt-32 sm:px-8 md:flex-row md:items-end md:pb-16">
           {posterUrl && (
             <img
               src={posterUrl}

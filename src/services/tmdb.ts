@@ -5,9 +5,12 @@ const API_URL = 'https://api.themoviedb.org/3'
 
 const ACCESS_TOKEN = import.meta.env.VITE_TMDB_ACCESS_TOKEN
 
-export async function getPopularMovies(): Promise<MoviesResponse> {
+
+export async function getPopularMovies(
+  page: number = 1
+): Promise<MoviesResponse> {
   const response = await fetch(
-    `${API_URL}/movie/popular?language=pt-BR&page=1`,
+    `${API_URL}/movie/popular?language=pt-BR&page=${page}`,
     {
       headers: {
         Authorization: `Bearer ${ACCESS_TOKEN}`,
@@ -22,6 +25,7 @@ export async function getPopularMovies(): Promise<MoviesResponse> {
 
   return response.json()
 }
+
 
 export async function getMovieDetails(id: string): Promise<MovieDetails> {
   const response = await fetch(
