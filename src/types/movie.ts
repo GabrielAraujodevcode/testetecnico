@@ -1,3 +1,4 @@
+
 export interface Movie {
   id: number
   title: string
@@ -13,4 +14,14 @@ export interface MoviesResponse {
   results: Movie[]
   total_pages: number
   total_results: number
+}
+
+export interface MovieDetails extends Movie {
+  genres: {
+    id: number
+    name: string
+  }[]
+  runtime: number | null
+  tagline: string
+  status: string
 }
