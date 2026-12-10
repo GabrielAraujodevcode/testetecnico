@@ -47,3 +47,8 @@ Usei ferramentas de IA como apoio durante o desenvolvimento para explorar soluç
 ## Uma observação sobre a chave da API
 
 Como o front-end roda no navegador, variáveis com prefixo `VITE_` ficam visíveis no código entregue ao cliente. O token do TMDb serve para este projeto de demonstração; não coloque aqui credenciais privadas de serviços de produção.
+
+## Deploy
+
+O projeto esta disponivel na vercel:
+https://testetecnico-f6xr.vercel.app/
